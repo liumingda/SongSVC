@@ -2,7 +2,7 @@
 
 **A Modular Pipeline and Multi-Branch Rectified Flow Framework for Mixture-Level Singing Voice Conversion**
 
-[Online Audio Demo](https://liumingda.github.io/SongSVC/) · [Method](#method) · [Results](#results) · [Usage](#usage) · [Citation](#citation)
+[Method](#method) · [Results](#results) · [Online Audio Demo](https://liumingda.github.io/SongSVC/) · [Usage](#usage) · [Citation](#citation)
 
 SongSVC converts the singer's timbre in a **full song mix** using a target voice reference. It separates the input into vocal and instrumental tracks, converts the vocal with ATR-SVC, and remixes the result with the separated accompaniment. The conversion aims to retain the source lyrics, melody, timing, and dynamics.
 
