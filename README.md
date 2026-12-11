@@ -6,12 +6,6 @@
 
 SongSVC converts the singer's timbre in a **full song mix** using a target voice reference. It separates the input into vocal and instrumental tracks, converts the vocal with ATR-SVC, and remixes the result with the separated accompaniment. The conversion aims to retain the source lyrics, melody, timing, and dynamics.
 
-## Audio demos
-
-**Same source excerpt, same target reference, four systems.** All clips are converted vocals remixed with accompaniment. Listen for phrasing and lyric clarity, then compare how the vocal sits in the mix.
-
-The [Online Audio Demo](https://liumingda.github.io/SongSVC/) includes 30 comparisons (120 clips) from the listening-test archive.
-
 ## Method
 
 ### ATR-SVC architecture
@@ -71,6 +65,12 @@ ATR-SVC achieved the highest listener-rated naturalness among the four systems. 
 The supplied image lists Whisper-vits-SVC's CL score as 2.448. Table III in the accompanying paper lists 3.448. The results summarized above use the paper.
 
 </details>
+
+## Audio demos
+
+**Same source excerpt, same target reference, four systems.** All clips are converted vocals remixed with accompaniment. Listen for phrasing and lyric clarity, then compare how the vocal sits in the mix.
+
+The [Online Audio Demo](https://liumingda.github.io/SongSVC/) includes 30 comparisons (120 clips) from the listening-test archive.
 
 ## Usage
 
