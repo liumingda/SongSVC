@@ -4,7 +4,7 @@
 
 Mingda Liu (Bilibili) · Jiatong Shi (Carnegie Mellon University)
 
-[Audio demos](#audio-demos) · [Demo page source](docs/index.html) · [Method](#method) · [Results](#results) · [Usage](#usage) · [Citation](#citation)
+[Audio demos](#audio-demos) · [Online Audio Demo](https://liumingda.github.io/SongSVC/) · [Method](#method) · [Results](#results) · [Usage](#usage) · [Citation](#citation)
 
 SongSVC converts the singer's timbre in a **full song mix** using a target voice reference. It separates the input into vocal and instrumental tracks, converts the vocal with ATR-SVC, and remixes the result with the separated accompaniment. The conversion aims to retain the source lyrics, melody, timing, and dynamics.
 
@@ -16,19 +16,11 @@ SongSVC converts the singer's timbre in a **full song mix** using a target voice
 | --- | --- | --- | --- |
 | [Listen](assets/audio3.wav) | [Listen](assets/audio4.wav) | [Listen](assets/audio2.wav) | [Listen](assets/audio1.wav) |
 
-The [standalone listening demo](docs/index.html) includes 30 comparisons (120 clips) from the listening-test archive. Open `docs/index.html` in a browser from a local checkout, or serve the `docs/` directory with GitHub Pages for online playback.
+The [Online Audio Demo](https://liumingda.github.io/SongSVC/) includes 30 comparisons (120 clips) from the listening-test archive.
 
 ## Method
 
-```mermaid
-flowchart LR
-    Mix["Source song mix"] --> Sep["Vocal–instrumental separation"]
-    Sep -->|Source vocal| SVC["ATR-SVC"]
-    Ref["Target voice reference"] --> SVC
-    SVC -->|Converted vocal| Remix["Remix"]
-    Sep -->|Accompaniment| Remix
-    Remix --> Out["Converted song mix"]
-```
+![SongSVC pipeline showing vocal–instrumental separation, vocal timbre conversion, and remixing](docs/assets/figures/songsvc-pipeline.png)
 
 ATR-SVC uses a shared WaveNet-style rectified-flow decoder to generate vocal mel spectrograms. Each branch starts from a prior built from projected content and volume features plus Gaussian noise. RMVPE provides pitch conditioning, and a pretrained vocoder renders the generated mel spectrograms as waveforms.
 
