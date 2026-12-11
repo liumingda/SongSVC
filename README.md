@@ -2,8 +2,6 @@
 
 **A Modular Pipeline and Multi-Branch Rectified Flow Framework for Mixture-Level Singing Voice Conversion**
 
-Mingda Liu (Bilibili) · Jiatong Shi (Carnegie Mellon University)
-
 [Online Audio Demo](https://liumingda.github.io/SongSVC/) · [Method](#method) · [Results](#results) · [Usage](#usage) · [Citation](#citation)
 
 SongSVC converts the singer's timbre in a **full song mix** using a target voice reference. It separates the input into vocal and instrumental tracks, converts the vocal with ATR-SVC, and remixes the result with the separated accompaniment. The conversion aims to retain the source lyrics, melody, timing, and dynamics.
@@ -67,7 +65,7 @@ Selected metrics from **Table III** of the paper. SIM and PER are measured on th
 
 ATR-SVC achieved the highest listener-rated naturalness among the four systems. SoVITS-SVC led on objective and listener-rated timbre similarity, while Whisper-vits-SVC had the lowest phoneme error rate. In the internal comparison (Table II), the accompaniment-conditioned baseline scored below the modular Base-SVC on all five SongEval metrics.
 
-<details>
+<details open>
 <summary>Supplied evaluation tables</summary>
 
 ![Supplementary image containing branch-level and system-level evaluation tables](docs/assets/figures/evaluation-tables.webp)
