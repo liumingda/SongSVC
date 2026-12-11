@@ -14,8 +14,6 @@ The [Online Audio Demo](https://liumingda.github.io/SongSVC/) includes 30 compar
 
 ## Method
 
-![SongSVC pipeline showing vocal–instrumental separation, vocal timbre conversion, and remixing](docs/assets/figures/songsvc-pipeline.png)
-
 ATR-SVC uses a shared WaveNet-style rectified-flow decoder to generate vocal mel spectrograms. Each branch starts from a prior built from projected content and volume features plus Gaussian noise. RMVPE provides pitch conditioning, and a pretrained vocoder renders the generated mel spectrograms as waveforms.
 
 | Component | Role |
