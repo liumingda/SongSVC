@@ -14,14 +14,6 @@ The [Online Audio Demo](https://liumingda.github.io/SongSVC/) includes 30 compar
 
 ## Method
 
-ATR-SVC uses a shared WaveNet-style rectified-flow decoder to generate vocal mel spectrograms. Each branch starts from a prior built from projected content and volume features plus Gaussian noise. RMVPE provides pitch conditioning, and a pretrained vocoder renders the generated mel spectrograms as waveforms.
-
-| Component | Role |
-| --- | --- |
-| **Audio Time Reversal (ATR)** | ESPnet-SPK extracts timbre embeddings from the forward and time-reversed reference. During training, each embedding is selected with 50% probability, encouraging the decoder to use timbre cues that survive reversal. |
-| **Multi-branch semantic modeling** | Frozen WeNet, Whisper, and ContentVec encoders supply complementary content representations. Each branch has its own content projection and shares pitch, volume, and timbre conditions. |
-| **Optimal Candidate Selection (OCS)** | The main comparison ranks conversion candidates by speaker-embedding similarity to the target reference. Generating and scoring multiple candidates adds inference cost. |
-
 ### ATR-SVC architecture
 
 ![ATR-SVC architecture showing three content encoders plus volume, pitch, and timbre conditioning](docs/assets/figures/atr-svc-architecture.png)
@@ -39,6 +31,14 @@ ATR-SVC uses a shared WaveNet-style rectified-flow decoder to generate vocal mel
 ![Distribution of cosine similarities between original and reversed recordings, with a mean of 0.8030](docs/assets/figures/timbre-similarity.webp)
 
 </details>
+
+ATR-SVC uses a shared WaveNet-style rectified-flow decoder to generate vocal mel spectrograms. Each branch starts from a prior built from projected content and volume features plus Gaussian noise. RMVPE provides pitch conditioning, and a pretrained vocoder renders the generated mel spectrograms as waveforms.
+
+| Component | Role |
+| --- | --- |
+| **Audio Time Reversal (ATR)** | ESPnet-SPK extracts timbre embeddings from the forward and time-reversed reference. During training, each embedding is selected with 50% probability, encouraging the decoder to use timbre cues that survive reversal. |
+| **Multi-branch semantic modeling** | Frozen WeNet, Whisper, and ContentVec encoders supply complementary content representations. Each branch has its own content projection and shares pitch, volume, and timbre conditions. |
+| **Optimal Candidate Selection (OCS)** | The main comparison ranks conversion candidates by speaker-embedding similarity to the target reference. Generating and scoring multiple candidates adds inference cost. |
 
 ## Evaluation data
 
