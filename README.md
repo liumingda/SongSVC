@@ -4,17 +4,13 @@
 
 Mingda Liu (Bilibili) · Jiatong Shi (Carnegie Mellon University)
 
-[Audio demos](#audio-demos) · [Online Audio Demo](https://liumingda.github.io/SongSVC/) · [Method](#method) · [Results](#results) · [Usage](#usage) · [Citation](#citation)
+[Online Audio Demo](https://liumingda.github.io/SongSVC/) · [Method](#method) · [Results](#results) · [Usage](#usage) · [Citation](#citation)
 
 SongSVC converts the singer's timbre in a **full song mix** using a target voice reference. It separates the input into vocal and instrumental tracks, converts the vocal with ATR-SVC, and remixes the result with the separated accompaniment. The conversion aims to retain the source lyrics, melody, timing, and dynamics.
 
 ## Audio demos
 
 **Same source excerpt, same target reference, four systems.** All clips are converted vocals remixed with accompaniment. Listen for phrasing and lyric clarity, then compare how the vocal sits in the mix.
-
-| ATR-SVC (ours) | SoVITS-SVC | Whisper-vits-SVC | DDSP-SVC |
-| --- | --- | --- | --- |
-| [Listen](assets/audio3.wav) | [Listen](assets/audio4.wav) | [Listen](assets/audio2.wav) | [Listen](assets/audio1.wav) |
 
 The [Online Audio Demo](https://liumingda.github.io/SongSVC/) includes 30 comparisons (120 clips) from the listening-test archive.
 
