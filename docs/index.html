@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SongSVC Audio Demos</title>
+<style>
+:root{color-scheme:light;--ink:#20232b;--muted:#515967;--line:#dce1e7;--accent:#174f51;--paper:#fff;--bg:#f5f7f7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+main{max-width:75rem;margin:auto;padding:clamp(1.1rem,4vw,3rem)}
+header{padding:clamp(1.5rem,5vw,3.8rem);border-radius:1rem;background:#123b3d;color:white;margin-bottom:2rem}
+h1{font:600 clamp(2.5rem,6vw,5rem)/1.02 Georgia,serif;letter-spacing:-.045em;margin:.5rem 0 1rem}
+header p{color:#e3f2f0;max-width:51ch;margin:0}
+header nav{display:flex;flex-wrap:wrap;gap:1rem;margin-top:1.5rem}
+header a{color:white;text-underline-offset:.2em}
+h2,h3,p{margin:0}
+.toolbar{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:1rem;margin-bottom:1rem}
+label{display:block;font-weight:600}
+select{font:inherit;color:var(--ink);background:white;border:1px solid #818c97;border-radius:.4rem;padding:.35rem 1rem;margin-top:.25rem;max-width:100%}
+#count,.note{color:var(--muted)}
+.note{margin-bottom:1rem}
+.sample{background:var(--paper);padding:1rem;border:1px solid var(--line);border-radius:.7rem;margin-bottom:.85rem}
+.sample h3{font-size:1.05rem;margin-bottom:.75rem}
+.sample h3 small{color:var(--muted);font-size:.85rem;font-weight:500;margin-left:.55rem}
+.players{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem}
+.track{background:#f1f3f5;border-radius:.5rem;padding:.65rem;min-width:0}
+.track:first-child{background:#e5f1ee;color:var(--accent)}
+.track span{display:block;font-size:.86rem;font-weight:650;margin-bottom:.35rem}
+audio{display:block;width:100%;height:2.45rem}
+a:focus-visible,select:focus-visible{outline:3px solid #b26117;outline-offset:3px}
+@media(max-width:58rem){.players{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:34rem){.players{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>SongSVC</h1>
+<p>Listen to mixture-level singing voice conversion with the accompaniment included.</p>
+<nav aria-label="Project links">
+<a href="https://github.com/liumingda/SongSVC">GitHub repository</a>
+<a href="#comparisons">Audio comparisons</a>
+</nav>
+</header>
+<section id="comparisons" aria-labelledby="comparison-heading">
+<div class="toolbar">
+<div>
+<h2 id="comparison-heading">Audio comparisons</h2>
+<p id="count" role="status"></p>
+</div>
+<div>
+<label for="target">Target reference song</label>
+<select id="target"><option value="">All reference songs</option></select>
+</div>
+</div>
+<p class="note">Each group compares four systems on the same source excerpt and target reference.</p>
+<div id="samples"></div>
+<noscript><p>Enable JavaScript to display the sample list and audio players.</p></noscript>
+</section>
+</main>
+<template id="sample-template">
+<article class="sample">
+<h3><span lang="zh"></span><small></small></h3>
+<div class="players"></div>
+</article>
+</template>
+<script>
+const samples = [{"id": "sample-01", "target": "人间烟火", "clip": 1}, {"id": "sample-02", "target": "唐宋元明清", "clip": 1}, {"id": "sample-03", "target": "壁上观", "clip": 1}, {"id": "sample-04", "target": "山外小楼夜听雨", "clip": 1}, {"id": "sample-05", "target": "岸边客", "clip": 1}, {"id": "sample-06", "target": "探故知", "clip": 1}, {"id": "sample-07", "target": "故梦", "clip": 1}, {"id": "sample-08", "target": "断桥残雪-许嵩", "clip": 1}, {"id": "sample-09", "target": "江南", "clip": 1}, {"id": "sample-10", "target": "辞九门回忆", "clip": 1}, {"id": "sample-11", "target": "人间烟火", "clip": 2}, {"id": "sample-12", "target": "唐宋元明清", "clip": 2}, {"id": "sample-13", "target": "壁上观", "clip": 2}, {"id": "sample-14", "target": "山外小楼夜听雨", "clip": 2}, {"id": "sample-15", "target": "岸边客", "clip": 2}, {"id": "sample-16", "target": "探故知", "clip": 2}, {"id": "sample-17", "target": "故梦", "clip": 2}, {"id": "sample-18", "target": "断桥残雪-许嵩", "clip": 2}, {"id": "sample-19", "target": "江南", "clip": 2}, {"id": "sample-20", "target": "辞九门回忆", "clip": 2}, {"id": "sample-21", "target": "人间烟火", "clip": 3}, {"id": "sample-22", "target": "唐宋元明清", "clip": 3}, {"id": "sample-23", "target": "壁上观", "clip": 3}, {"id": "sample-24", "target": "山外小楼夜听雨", "clip": 3}, {"id": "sample-25", "target": "岸边客", "clip": 3}, {"id": "sample-26", "target": "探故知", "clip": 3}, {"id": "sample-27", "target": "故梦", "clip": 3}, {"id": "sample-28", "target": "断桥残雪-许嵩", "clip": 3}, {"id": "sample-29", "target": "江南", "clip": 3}, {"id": "sample-30", "target": "辞九门回忆", "clip": 3}];
+const methods = [
+  ["ATR-SVC", "atr-svc"], ["SoVITS-SVC", "sovits-svc"],
+  ["Whisper-vits-SVC", "whisper-vits-svc"], ["DDSP-SVC", "ddsp-svc"]
+];
+const container = document.querySelector("#samples");
+const filter = document.querySelector("#target");
+const template = document.querySelector("#sample-template");
+const count = document.querySelector("#count");
+
+for (const title of new Set(samples.map(sample => sample.target))) {
+  const option = new Option(title, title);
+  option.lang = "zh";
+  filter.add(option);
+}
+
+function renderSamples() {
+  container.querySelectorAll("audio").forEach(player => player.pause());
+  const visible = samples.filter(sample => !filter.value || sample.target === filter.value);
+  const fragment = document.createDocumentFragment();
+  for (const sample of visible) {
+    const card = template.content.cloneNode(true);
+    card.querySelector("h3 span").textContent = sample.target;
+    card.querySelector("h3 small").textContent = `Excerpt ${sample.clip}`;
+    const players = card.querySelector(".players");
+    for (const [name, file] of methods) {
+      const track = document.createElement("div");
+      track.className = "track";
+      const label = document.createElement("span");
+      label.textContent = name;
+      const audio = document.createElement("audio");
+      audio.controls = true;
+      audio.preload = "none";
+      audio.src = `assets/audio/${sample.id}/${file}.mp3`;
+      audio.setAttribute("aria-label", `${name}, ${sample.target}, excerpt ${sample.clip}`);
+      track.append(label, audio);
+      players.append(track);
+    }
+    fragment.append(card);
+  }
+  container.replaceChildren(fragment);
+  count.textContent = `${visible.length} comparisons · ${visible.length * methods.length} clips`;
+}
+
+container.addEventListener("play", event => {
+  for (const audio of container.querySelectorAll("audio")) {
+    if (audio !== event.target && !audio.paused) audio.pause();
+  }
+}, true);
+filter.addEventListener("change", renderSamples);
+renderSamples();
+</script>
+</body>
+</html>
